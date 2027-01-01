@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createChatHandler, createChatService, validateChatInput } from './chat.js';
+import { createChatHandler, createChatService, HAYPER_AI_INSTRUCTIONS, validateChatInput } from './chat.js';
 
 test('chat input rejects missing, oversized and malformed messages', () => {
   assert.equal(validateChatInput({}).ok, false);
@@ -20,10 +20,14 @@ test('chat service clearly reports missing server API key and model', async () =
   await assert.rejects(createChatService({ apiKey: 'test-key', model: '' })([{ role: 'user', content: 'Hi' }]), { status: 503 });
 });
 
-test('chat service returns mocked provider output without a paid API call', async () => {
-  const client = { responses: { create: async () => ({ output_text: 'Hello from mocked AI.' }) } };
+test('chat service sends HAYPER AI assistant instructions to the provider', async () => {
+  let request;
+  const client = { responses: { create: async (value) => { request = value; return { output_text: 'Hello from mocked AI.' }; } } };
   const service = createChatService({ apiKey: 'test-key', model: 'test-model', client });
   assert.equal(await service([{ role: 'user', content: 'Hello' }]), 'Hello from mocked AI.');
+  assert.equal(request.instructions, HAYPER_AI_INSTRUCTIONS);
+  assert.match(request.instructions, /language the user uses/);
+  assert.match(request.instructions, /Do not claim to browse the web/);
 });
 
 test('chat service normalizes provider rate limits and hides provider error details', async () => {
