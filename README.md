@@ -5,7 +5,8 @@ Public HAYPER AI React + Vite frontend foundation.
 ## Run locally
 - Install Node.js 18 or later.
 - Run `npm install`.
-- Run `npm run dev`.
+- Copy `.env.example` to a private `.env` file and set `OPENAI_API_KEY` and `OPENAI_MODEL` on the server only. Never commit `.env`.
+- Run `npm run dev` (starts the Express API and Vite development middleware).
 - Run `npm test` for automated safety/navigation checks.
 - Run `npm run build`.
 
@@ -21,15 +22,14 @@ Public HAYPER AI React + Vite frontend foundation.
 - `.env.example` lists server-side placeholder variables only.
 - Copy it to a private local `.env` file when a backend is introduced; do not commit real values.
 - Do not prefix secrets with `VITE_`: Vite exposes those variables to browser code.
-- No provider is selected or connected by this template. Empty variables do not enable AI, search, authentication, database, or storage.
+- The OpenAI chat route is implemented server-side. Configure both `OPENAI_API_KEY` and `OPENAI_MODEL` in the private server environment to enable live chat. Empty values keep chat unavailable. Other providers are not connected.
 
 ## Not yet connected
-This is a frontend foundation, not a production AI service. No AI model, web search provider, authentication, database, cloud storage, image/video/audio provider, payment gateway or admin application is connected. The chat response is a local preview only. Do not collect real credentials or payments in this stage.
+This is an early application foundation, not a production-ready service. OpenAI chat has a server-side integration path but requires private server credentials and has not yet been verified against a live provider. Web search, authentication, database, cloud storage, image/video/audio providers, payment gateway and the separate admin app are not connected. Do not collect real credentials or payments.
 
 ## Verification status
-- GitHub Actions production frontend build: passed on the previously checked branch head before this documentation-only environment-template commit.
-- Automated Node.js tests cover public navigation labels, disabled credential entry, preview-only AI messaging, and the test command.
-- CI now runs `npm test` before `npm run build`; check the latest workflow result for final verification.
+- Automated tests cover UI navigation, disabled credential entry, server chat validation, missing configuration, mocked provider responses, and error handling.
+- Run `npm test` and `npm run build` after installing dependencies. Latest changes still require a fresh CI run.
 
 ## Next milestones
 1. Run automated tests and production build on the latest commit; latest result must be checked in GitHub Actions.
