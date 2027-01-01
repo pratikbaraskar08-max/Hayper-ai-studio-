@@ -28,8 +28,8 @@ Public HAYPER AI React + Vite frontend foundation.
 This is an early application foundation, not a production-ready service. OpenAI chat has a server-side integration path but requires private server credentials and has not yet been verified against a live provider. Web search, authentication, database, cloud storage, image/video/audio providers, payment gateway and the separate admin app are not connected. Do not collect real credentials or payments.
 
 ## Verification status
-- Automated tests cover UI navigation, disabled credential entry, server chat validation, missing configuration, mocked provider responses, and error handling.
-- Run `npm test` and `npm run build` after installing dependencies. Latest changes still require a fresh CI run.
+- Automated tests cover UI navigation, disabled credential entry, chat request lifecycle, API health status, malformed chat payloads and API rate limiting. Chat service unit tests cover missing configuration, mocked provider responses and error handling.
+- GitHub Actions runs `npm test` and `npm run build` on pushes and pull requests. Check the latest run for the current branch before treating a change as verified.
 
 ## Next milestones
 1. Run automated tests and production build on the latest commit; latest result must be checked in GitHub Actions.
