@@ -6,6 +6,7 @@ Public HAYPER AI React + Vite frontend foundation.
 - Install Node.js 18 or later.
 - Run `npm install`.
 - Run `npm run dev`.
+- Run `npm test` for automated safety/navigation checks.
 - Run `npm run build`.
 
 ## Included in this foundation
@@ -27,8 +28,8 @@ This is a frontend foundation, not a production AI service. No AI model, web sea
 
 ## Verification status
 - GitHub Actions production frontend build: passed on the previously checked branch head before this documentation-only environment-template commit.
-- This is not a test-suite or end-to-end verification; no automated test script is currently declared.
-- Re-run the build on the latest commit before treating the latest branch state as verified.
+- Automated Node.js tests cover public navigation labels, disabled credential entry, preview-only AI messaging, and the test command.
+- CI now runs `npm test` before `npm run build`; check the latest workflow result for final verification.
 
 ## Next milestones
 1. Add automated tests and re-run build checks on the latest commit.
