@@ -17,15 +17,16 @@ test('authentication credentials stay disabled until a provider is configured', 
   assert.match(app, /No email or password is collected, stored, or sent/);
 });
 
-test('provider-dependent chat is explicitly a preview, not a live model response', () => {
-  assert.match(app, /preview interface\. Connect a secure AI provider to enable live answers/);
-  assert.match(app, /live AI not connected/);
+test('chat UI calls the server endpoint and does not generate fake local answers', () => {
+  assert.ok(app.includes("fetch('/api/chat'"));
+  assert.ok(app.includes('AI service unavailable'));
+  assert.ok(!app.includes('This is the HAYPER AI preview interface'));
 });
 
-test('package exposes a repeatable automated test command', () => {
+test('package exposes repeatable test and server scripts', () => {
   assert.equal(pkg.scripts.test, 'node --test');
+  assert.equal(pkg.scripts.dev, 'node server/index.js');
 });
-
 
 test('each secondary module has a distinct preview workspace and honest connection status', () => {
   for (const module of ['search', 'research', 'code', 'image', 'video', 'voice', 'docs', 'agents', 'files', 'projects', 'history']) {
