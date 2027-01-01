@@ -12,7 +12,9 @@ Public HAYPER AI React + Vite frontend foundation.
 - Responsive purple workspace with mobile navigation.
 - Home dashboard and local chat preview.
 - Entry sections for web search, deep research, code, image, video, voice, documents, agents, files, projects and history.
-- Guest preview, theme toggle, settings shell and draft Free / Pro pricing.
+- Full-screen welcome, login/signup preview and guest entry (authentication is not connected).
+- Guest workspace, theme toggle, settings shell and draft Free / Pro pricing.
+- PWA manifest and HAYPER AI app icon for install metadata.
 
 ## Not yet connected
 This is a frontend foundation, not a production AI service. No AI model, web search provider, authentication, database, cloud storage, image/video/audio provider, payment gateway or admin application is connected. The chat response is a local preview only. Do not collect real credentials or payments in this stage.
