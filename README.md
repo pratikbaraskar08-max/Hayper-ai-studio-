@@ -12,7 +12,7 @@ Public HAYPER AI React + Vite frontend foundation.
 ## Included in this foundation
 - Responsive purple workspace with mobile navigation.
 - Home dashboard and local chat preview.
-- Entry sections for web search, deep research, code, image, video, voice, documents, agents, files, projects and history.
+- Distinct module preview workspaces for web search, deep research, code, image, video, voice, documents, agents, files, projects and history, each with an honest provider/storage status and local sample-prompt handoff to chat.
 - Full-screen welcome, login/signup preview and guest entry (authentication is not connected).
 - Guest workspace, theme toggle, settings shell and draft Free / Pro pricing.
 - PWA manifest and HAYPER AI app icon for install metadata.
@@ -32,7 +32,7 @@ This is a frontend foundation, not a production AI service. No AI model, web sea
 - CI now runs `npm test` before `npm run build`; check the latest workflow result for final verification.
 
 ## Next milestones
-1. Add automated tests and re-run build checks on the latest commit.
+1. Run automated tests and production build on the latest commit; latest result must be checked in GitHub Actions.
 2. Add secure backend, authentication and database.
 3. Connect AI chat and web search with citations.
 4. Add storage, file processing and media providers.
