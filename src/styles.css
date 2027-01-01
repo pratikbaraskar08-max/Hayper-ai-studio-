@@ -13,3 +13,5 @@
 @media(max-width:620px){.module-grid{grid-template-columns:1fr}.module-head{align-items:flex-start}.module-head h1{font-size:22px}.module-actions{flex-wrap:wrap}}
 
 .chat-error{margin:0 0 12px;padding:11px 13px;border:1px solid #f1caca;border-radius:9px;background:#fff4f4;color:#a43d3d;font-size:10px;line-height:1.5}.dark .chat-error{background:#3b252a;border-color:#65404a;color:#ffc4c4}
+
+.local-history-note{display:flex;align-items:center;gap:7px;margin:0 0 12px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#faf9ff;color:#7763ad;font-size:9px}.dark .local-history-note{background:#292536;border-color:#40394f;color:#c7b9f2}
