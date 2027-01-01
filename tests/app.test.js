@@ -46,3 +46,11 @@ test('chat request errors are rendered as an accessible alert', () => {
   assert.ok(app.includes('chatError&&<div className="chat-error" role="alert">{chatError}</div>'));
   assert.ok(app.includes('Cancel response'));
 });
+
+test('recent chat history is persisted only in the current browser', () => {
+  assert.match(app, /hayper-ai-chat-history-v1/);
+  assert.match(app, /window\.localStorage\.getItem/);
+  assert.match(app, /window\.localStorage\.setItem/);
+  assert.match(app, /Recent chat saved on this device only/);
+  assert.match(app, /cloud sync is not connected/i);
+});
