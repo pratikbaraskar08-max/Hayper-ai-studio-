@@ -25,3 +25,18 @@ test('provider-dependent chat is explicitly a preview, not a live model response
 test('package exposes a repeatable automated test command', () => {
   assert.equal(pkg.scripts.test, 'node --test');
 });
+
+
+test('each secondary module has a distinct preview workspace and honest connection status', () => {
+  for (const module of ['search', 'research', 'code', 'image', 'video', 'voice', 'docs', 'agents', 'files', 'projects', 'history']) {
+    assert.match(app, new RegExp(module + ':\\{title:'));
+    assert.match(app, /status:'.*not connected'/);
+    assert.match(app, /Prepare sample prompt/);
+  }
+});
+
+test('sample module actions route to chat without claiming live provider execution', () => {
+  assert.match(app, /setPrompt\(modules\[page\]\.sample\)/);
+  assert.match(app, /Live provider is not connected/);
+  assert.match(app, /No file is uploaded and no generation, search or execution is claimed/);
+});
