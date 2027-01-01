@@ -41,3 +41,8 @@ test('sample module actions route to chat without claiming live provider executi
   assert.match(app, /Live provider is not connected/);
   assert.match(app, /No file is uploaded and no generation, search or execution is claimed/);
 });
+
+test('chat request errors are rendered as an accessible alert', () => {
+  assert.ok(app.includes('chatError&&<div className="chat-error" role="alert">{chatError}</div>'));
+  assert.ok(app.includes('Cancel response'));
+});
