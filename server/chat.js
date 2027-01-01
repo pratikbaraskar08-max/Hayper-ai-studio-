@@ -46,10 +46,23 @@ export function createChatService({ apiKey = process.env.OPENAI_API_KEY, model =
       }
       return answer;
     } catch (cause) {
-      if (cause.status) throw cause;
-      const error = new Error(cause.status === 429 ? 'AI service rate limit reached. Try again shortly.' : 'AI service is temporarily unavailable. Please try again.');
-      error.status = cause.status === 429 ? 429 : 502;
-      throw error;
+      const providerStatus = Number(cause?.status);
+      if (providerStatus === 429) {
+        const error = new Error('AI service rate limit reached. Try again shortly.');
+        error.status = 429;
+        throw error;
+      }
+      if (providerStatus === 401 || providerStatus === 403) {
+        const error = new Error('AI service credentials are not accepted. Check the private server configuration.');
+        error.status = 503;
+        throw error;
+      }
+      if (providerStatus >= 500 || !Number.isInteger(providerStatus)) {
+        const error = new Error('AI service is temporarily unavailable. Please try again.');
+        error.status = 502;
+        throw error;
+      }
+      throw cause;
     }
   };
 }
