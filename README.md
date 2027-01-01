@@ -16,11 +16,22 @@ Public HAYPER AI React + Vite frontend foundation.
 - Guest workspace, theme toggle, settings shell and draft Free / Pro pricing.
 - PWA manifest and HAYPER AI app icon for install metadata.
 
+## Environment configuration
+- `.env.example` lists server-side placeholder variables only.
+- Copy it to a private local `.env` file when a backend is introduced; do not commit real values.
+- Do not prefix secrets with `VITE_`: Vite exposes those variables to browser code.
+- No provider is selected or connected by this template. Empty variables do not enable AI, search, authentication, database, or storage.
+
 ## Not yet connected
 This is a frontend foundation, not a production AI service. No AI model, web search provider, authentication, database, cloud storage, image/video/audio provider, payment gateway or admin application is connected. The chat response is a local preview only. Do not collect real credentials or payments in this stage.
 
+## Verification status
+- GitHub Actions production frontend build: passed on the previously checked branch head before this documentation-only environment-template commit.
+- This is not a test-suite or end-to-end verification; no automated test script is currently declared.
+- Re-run the build on the latest commit before treating the latest branch state as verified.
+
 ## Next milestones
-1. Run and build-test the frontend.
+1. Add automated tests and re-run build checks on the latest commit.
 2. Add secure backend, authentication and database.
 3. Connect AI chat and web search with citations.
 4. Add storage, file processing and media providers.
