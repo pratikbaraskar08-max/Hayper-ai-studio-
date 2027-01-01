@@ -26,6 +26,24 @@ test('chat service returns mocked provider output without a paid API call', asyn
   assert.equal(await service([{ role: 'user', content: 'Hello' }]), 'Hello from mocked AI.');
 });
 
+test('chat service normalizes provider rate limits and hides provider error details', async () => {
+  const client = { responses: { create: async () => { const error = new Error('sensitive provider response'); error.status = 429; throw error; } } };
+  await assert.rejects(
+    createChatService({ apiKey: 'test-key', model: 'test-model', client })([{ role: 'user', content: 'Hello' }]),
+    (error) => error.status === 429 && /rate limit/i.test(error.message) && !error.message.includes('sensitive')
+  );
+});
+
+test('chat service hides authentication and server error details from provider', async () => {
+  for (const status of [401, 403, 500]) {
+    const client = { responses: { create: async () => { const error = new Error('private provider detail'); error.status = status; throw error; } } };
+    await assert.rejects(
+      createChatService({ apiKey: 'test-key', model: 'test-model', client })([{ role: 'user', content: 'Hello' }]),
+      (error) => error.status === (status === 500 ? 502 : 503) && !error.message.includes('private provider detail')
+    );
+  }
+});
+
 test('chat handler returns validation errors and normalized service errors', async () => {
   const handler = createChatHandler(async () => { const error = new Error('Provider unavailable'); error.status = 503; throw error; });
   const response = () => ({ code: 0, body: null, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } });
