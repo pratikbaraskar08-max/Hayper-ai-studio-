@@ -1,0 +1,17 @@
+{
+  "name": "HAYPER AI",
+  "short_name": "HAYPER AI",
+  "description": "Your AI workspace for chat, research, creation and code.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9fd",
+  "theme_color": "#6d4aff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
