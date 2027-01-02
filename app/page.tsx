@@ -21,7 +21,8 @@ const tools = [
 
 export default function Home() {
   const [prompt, setPrompt] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);\n  const [conversationId, setConversationId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -43,7 +44,8 @@ export default function Home() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "The AI service is not configured yet.");
-      setMessages([...next, { role: "assistant", content: data.reply }]);\n      if (data.conversationId) setConversationId(data.conversationId);
+      setMessages([...next, { role: "assistant", content: data.reply }]);
+      if (data.conversationId) setConversationId(data.conversationId);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
