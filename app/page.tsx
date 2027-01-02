@@ -21,7 +21,7 @@ const tools = [
 
 export default function Home() {
   const [prompt, setPrompt] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);\n  const [conversationId, setConversationId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -39,11 +39,11 @@ export default function Home() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next })
+        body: JSON.stringify({ messages: next, conversationId })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "The AI service is not configured yet.");
-      setMessages([...next, { role: "assistant", content: data.reply }]);
+      setMessages([...next, { role: "assistant", content: data.reply }]);\n      if (data.conversationId) setConversationId(data.conversationId);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
@@ -55,7 +55,7 @@ export default function Home() {
     <main className="shell">
       {sidebarOpen && <aside className="sidebar">
         <div className="brand"><img src="/hayper-logo.svg" alt="HAYPER AI" /><span>HAYPER <b>AI</b></span></div>
-        <button className="new-chat" onClick={() => { setMessages([]); setNotice(""); }}><Plus size={17}/> New chat</button>
+        <button className="new-chat" onClick={() => { setMessages([]); setConversationId(null); setNotice(""); }}><Plus size={17}/> New chat</button>
         <div className="nav-label">WORKSPACE</div>
         <nav>
           <button className="nav-item active"><MessageSquare/> AI Chat</button>
