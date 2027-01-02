@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   Bot, MessageSquare, Search, Code2, Image as ImageIcon, Video,
   Mic2, Folder, Settings, Plus, Paperclip, ArrowUp, Sparkles,
@@ -74,7 +75,7 @@ export default function Home() {
         <header className="topbar">
           <button className="icon-button" aria-label="Toggle sidebar" onClick={() => setSidebarOpen(!sidebarOpen)}>{sidebarOpen ? <PanelLeftClose/> : <Menu/>}</button>
           <div className="model-pill"><Sparkles size={15}/> HAYPER AI <span>Preview</span></div>
-          <button className="signin">Log in</button>
+          <Link className="signin" href="/login">Log in</Link>
         </header>
         <div className="content">
           {messages.length === 0 ? <div className="welcome">
