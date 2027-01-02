@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-<defs><linearGradient id="p" x1="18" y1="14" x2="111" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#A58BFF"/><stop offset="1" stop-color="#6037D5"/></linearGradient></defs>
-<path d="M64 7c-7 0-12 5-12 12v6h24v-6c0-7-5-12-12-12Z" fill="url(#p)"/>
-<path d="M64 23v10" stroke="#7653E8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="64" cy="18" r="4" fill="#fff"/>
-<rect x="16" y="31" width="96" height="78" rx="25" fill="url(#p)"/>
-<rect x="25" y="41" width="78" height="57" rx="18" fill="#F8F6FF"/>
-<ellipse cx="46" cy="67" rx="8" ry="10" fill="#7653E8"/>
-<ellipse cx="82" cy="67" rx="8" ry="10" fill="#7653E8"/>
-<path d="M48 84c8 8 24 8 32 0" stroke="#7653E8" stroke-width="5" stroke-linecap="round"/>
-<path d="M16 56H8v24h8M112 56h8v24h-8" stroke="#7653E8" stroke-width="7" stroke-linecap="round"/>
-<path d="M45 109v8m38-8v8" stroke="#7653E8" stroke-width="7" stroke-linecap="round"/>
-<path d="M38 119h52" stroke="#7653E8" stroke-width="7" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<defs>
+ <linearGradient id="frame" x1="50" y1="30" x2="470" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#B46CFF"/><stop offset=".48" stop-color="#6500E8"/><stop offset="1" stop-color="#A98BFF"/></linearGradient>
+ <linearGradient id="bg" x1="90" y1="55" x2="440" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#160B39"/><stop offset=".55" stop-color="#080516"/><stop offset="1" stop-color="#24104F"/></linearGradient>
+ <linearGradient id="metal" x1="150" y1="140" x2="345" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#D9C7FF"/><stop offset="1" stop-color="#8A36F2"/></linearGradient>
+ <linearGradient id="violet" x1="280" y1="130" x2="370" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#F6EFFF"/><stop offset=".52" stop-color="#A84BFF"/><stop offset="1" stop-color="#4B08B8"/></linearGradient>
+</defs>
+<rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)" stroke="url(#frame)" stroke-width="5"/>
+<path d="M28 138C70 40 190 28 310 30H428C370 80 305 112 220 132C145 150 86 190 30 248Z" fill="#6A2AC7" opacity=".22"/>
+<path d="M122 166Q122 142 147 132L205 107V326Q205 348 184 359L122 391V166Z" fill="url(#metal)"/>
+<path d="M295 145Q295 125 315 117L365 99V325Q365 350 344 363L295 392V145Z" fill="url(#violet)"/>
+<path d="M122 313C169 270 211 246 263 236C319 226 366 204 411 171C432 156 453 165 449 184C443 217 401 247 363 267C299 302 235 322 164 344C131 354 103 348 122 313Z" fill="url(#metal)"/>
+<path d="M58 298C111 252 132 238 170 222C127 255 99 281 91 306C84 331 105 344 146 339C236 328 341 281 431 207C451 191 467 194 466 209C464 231 435 256 407 275C317 336 202 370 111 370C55 370 37 333 58 298Z" fill="#8E35F2"/>
+<path d="M58 298C111 252 132 238 170 222C127 255 99 281 91 306C84 331 105 344 146 339C236 328 341 281 431 207C451 191 467 194 466 209C464 231 435 256 407 275C317 336 202 370 111 370C55 370 37 333 58 298Z" fill="url(#metal)" opacity=".9"/>
+<path d="M393 76L405 111L440 123L405 135L393 170L381 135L346 123L381 111L393 76Z" fill="#F9F4FF"/>
+<text x="256" y="432" text-anchor="middle" font-family="Arial,sans-serif" font-size="49" font-weight="700" letter-spacing="3" fill="#F8F7FF">HAYPER <tspan fill="#A52BFF">AI</tspan></text>
 </svg>
