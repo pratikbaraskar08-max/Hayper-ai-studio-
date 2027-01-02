@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   Bot, MessageSquare, Search, Code2, Image as ImageIcon, Video,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 type Message = { role: "user" | "assistant"; content: string };
+type Conversation = { id: string; title: string; updated_at: string };
 
 const tools = [
   { label: "Web Search", icon: Search },
@@ -26,6 +27,31 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/conversations").then(async response => {
+      if (!response.ok) return;
+      const data = await response.json();
+      if (active) setConversations(data.conversations ?? []);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  async function openConversation(id: string) {
+    if (busy) return;
+    setNotice("");
+    try {
+      const response = await fetch(`/api/conversations/${id}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not open chat.");
+      setConversationId(data.conversation.id);
+      setMessages((data.messages ?? []).map((item: { role: "user" | "assistant"; content: string }) => ({ role: item.role, content: item.content })));
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not open chat.");
+    }
+  }
 
   async function sendMessage(event?: FormEvent) {
     event?.preventDefault();
@@ -45,7 +71,14 @@ export default function Home() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "The AI service is not configured yet.");
       setMessages([...next, { role: "assistant", content: data.reply }]);
-      if (data.conversationId) setConversationId(data.conversationId);
+      if (data.conversationId) {
+        setConversationId(data.conversationId);
+        const historyResponse = await fetch("/api/conversations");
+        if (historyResponse.ok) {
+          const historyData = await historyResponse.json();
+          setConversations(historyData.conversations ?? []);
+        }
+      }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
@@ -58,6 +91,10 @@ export default function Home() {
       {sidebarOpen && <aside className="sidebar">
         <div className="brand"><img src="/hayper-logo.svg" alt="HAYPER AI" /><span>HAYPER <b>AI</b></span></div>
         <button className="new-chat" onClick={() => { setMessages([]); setConversationId(null); setNotice(""); }}><Plus size={17}/> New chat</button>
+        <div className="nav-label">RECENT CHATS</div>
+        <div className="history-list">
+          {conversations.length === 0 ? <div className="history-empty">Your saved chats will appear here.</div> : conversations.map(chat => <button className={`history-item ${conversationId === chat.id ? "selected" : ""}`} key={chat.id} onClick={() => void openConversation(chat.id)} title={chat.title}><MessageSquare size={14}/><span>{chat.title}</span></button>)}
+        </div>
         <div className="nav-label">WORKSPACE</div>
         <nav>
           <button className="nav-item active"><MessageSquare/> AI Chat</button>
