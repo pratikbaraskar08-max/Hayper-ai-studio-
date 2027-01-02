@@ -106,7 +106,7 @@ export default function Home() {
           <button className="nav-item"><Folder/> My Files</button>
         </nav>
         <div className="sidebar-bottom">
-          <button className="nav-item"><Settings/> Settings</button>
+          <Link className="nav-item" href="/memories"><Settings/> Memory & Settings</Link>
           <div className="profile"><div className="avatar">H</div><div><strong>Guest workspace</strong><small>Sign in to sync chats</small></div></div>
         </div>
       </aside>}
