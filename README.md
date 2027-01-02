@@ -1,46 +1,46 @@
 # HAYPER AI
 
-A mobile-friendly AI workspace with a separate administration application planned.
+A mobile-friendly AI workspace with a separate HAYPER AI Admin application.
 
-## Current milestone
+## Applications
 
-- Branded HAYPER AI chat workspace UI.
-- Original purple robot SVG mark.
-- Server-side OpenAI-compatible chat endpoint.
-- Responsive layout.
-- Separate development branch: `hayper-ai-build`.
+- Public app: repository root
+- Admin app: `admin/` (separate Next.js application)
 
-## Requirements
+## Public app local development
 
-- Node.js 20.9+
-- npm
-- An AI provider API key for live chat
-
-## Run locally
+Requirements: Node.js 20.9+ and npm.
 
 ```bash
 npm install
 cp .env.example .env.local
-# Add OPENAI_API_KEY to .env.local
+# Set OPENAI_API_KEY in .env.local (server-side only)
 npm run dev
 ```
 
 Open http://localhost:3000.
 
+## Admin app local development
+
+```bash
+cd admin
+npm install
+npm run dev
+```
+
+Open http://localhost:3001.
+
 ## Environment
 
-- `OPENAI_API_KEY`: server-only provider key.
+- `OPENAI_API_KEY`: server-only provider key for the public chat endpoint.
 - `OPENAI_MODEL`: optional model name; defaults to `gpt-4o-mini`.
 
-Never put provider secrets in `NEXT_PUBLIC_*` variables or commit `.env.local`.
+Never put provider secrets in `NEXT_PUBLIC_*` variables or commit local environment files.
 
-## Important status
+## Database foundation
 
-Authentication, database-backed history and memory, file storage, web search, image/video/voice providers, subscriptions, admin authentication and deployment are not connected in this initial scaffold. The separate admin UI scaffold is present under `admin/`. UI labels are not claims that these integrations are operational.
+An initial Supabase/PostgreSQL schema with row-level security policies is in `supabase/migrations/0001_hayper_core.sql`. It has not yet been applied to a live Supabase project or tested against real user accounts.
 
-## Planned architecture
+## Current status
 
-- `apps/web`: public HAYPER AI application (current scaffold is at repository root).
-- `apps/admin`: separate HAYPER AI Admin application.
-- PostgreSQL/Supabase for accounts, chat history, memory and subscriptions.
-- Server-side AI provider adapters and tool execution with authorization.
+See [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md). The public chat UI and API scaffold exist; live AI calls require a provider key. Authentication, durable chat history, memory APIs, search, media generation, payments and production deployment remain incomplete. Admin UI is a scaffold and must not be treated as a secure live console until server-side admin authentication and role checks are implemented.
