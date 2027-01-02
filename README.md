@@ -36,7 +36,7 @@ Never put provider secrets in `NEXT_PUBLIC_*` variables or commit `.env.local`.
 
 ## Important status
 
-Authentication, database-backed history and memory, file storage, web search, image/video/voice providers, subscriptions, admin application and deployment are not connected in this initial scaffold. UI labels are not claims that these integrations are operational.
+Authentication, database-backed history and memory, file storage, web search, image/video/voice providers, subscriptions, admin authentication and deployment are not connected in this initial scaffold. The separate admin UI scaffold is present under `admin/`. UI labels are not claims that these integrations are operational.
 
 ## Planned architecture
 
