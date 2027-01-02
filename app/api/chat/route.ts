@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         }
         if (!conversationId) {
           const firstUserMessage = messages.find((m) => m.role === "user")?.content || "New chat";
-          const title = firstUserMessage.replace(/\\s+/g, " ").slice(0, 72);
+          const title = firstUserMessage.replace(/\s+/g, " ").slice(0, 72);
           const { data: conversation, error } = await supabase
             .from("conversations").insert({ user_id: user.id, title }).select("id").single();
           if (error) throw error;
